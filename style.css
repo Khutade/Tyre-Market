@@ -1,22 +1,34 @@
 /* ==========================================================
-   TyreMarket – Advertise page
+   TyreMarket - Advertise page
    ----------------------------------------------------------
-   1. Design tokens (colours, type, spacing)
-   2. Base / reset
-   3. Layout helpers
-   4. Shared components (buttons, eyebrow, media, section head)
-   5. Sections (header, hero, audience, products, steps, form, footer)
-   6. Responsive tweaks  <- extend this block for mobile
-   ----------------------------------------------------------
-   Layouts use grid with auto-fit/minmax and flex-wrap, so most
-   of the page already reflows on its own. Sizes use rem and
-   clamp() instead of fixed pixel widths.
+   CONTENTS
+    1. Fonts & design tokens
+    2. Base / reset
+    3. Layout helpers
+    4. Shared components   (eyebrow, section head, buttons, media)
+    5. Header
+    6. Hero
+    7. Audience
+    8. Ad products
+    9. How it works
+   10. Get started / form
+   11. Site footer          (.site-footer)
+   12. Page footer          (.tm-footer)
+   13. Rules shared by several sections
+
+   Each section keeps all of its rules together, in this order:
+     base (all screens)  ->  max-width 900px / 600px tweaks
+     ->  desktop (min-width 769px)  ->  laptop (769 - 1200px)
+     ->  wide (1201px and up)  ->  mobile (max-width 768px)
    ========================================================== */
 
 
+/* ==========================================================
+   1. FONTS & DESIGN TOKENS
+   ========================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* ---------- 1. Design tokens ---------- */
 :root {
     /* Colours: swap for the real brand values */
     --color-primary: #e8501d;
@@ -62,12 +74,24 @@
     --radius-sm: 0.5rem;
 }
 
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
 
-/* ---------- 2. Base / reset ---------- */
+    :root {
+        --gutter: 20px;                 /* side inset used by .container */
+    }
+
+}
+
+
+/* ==========================================================
+   2. BASE / RESET
+   ========================================================== */
+
 *,
-*::before,
-*::after {
-    box-sizing: border-box;
+    *::before,
+    *::after {
+        box-sizing: border-box;
 }
 
 * {
@@ -95,8 +119,8 @@ img {
 }
 
 ul,
-ol {
-    list-style: none;
+    ol {
+        list-style: none;
 }
 
 a {
@@ -105,10 +129,10 @@ a {
 }
 
 h1,
-h2,
-h3 {
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    h2,
+    h3 {
+        line-height: 1.2;
+        letter-spacing: -0.01em;
 }
 
 h1 {
@@ -129,7 +153,10 @@ h3 {
 }
 
 
-/* ---------- 3. Layout helpers ---------- */
+/* ==========================================================
+   3. LAYOUT HELPERS
+   ========================================================== */
+
 .container {
     width: min(100% - (var(--gutter) * 2), var(--container));
     margin-inline: auto;
@@ -144,7 +171,12 @@ h3 {
 }
 
 
-/* ---------- 4. Shared components ---------- */
+/* ==========================================================
+   4. SHARED COMPONENTS
+   ========================================================== */
+
+
+/* ---------- Eyebrow label ---------- */
 
 /* Small uppercase label above headings */
 .eyebrow {
@@ -155,6 +187,20 @@ h3 {
     text-transform: uppercase;
     color: var(--color-primary);
 }
+
+.eyebrow {
+    color: var(--Primary, #C42C28);
+    font-family: "Plus Jakarta Sans", var(--font-sans);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 16px; /* 133.333% */
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+
+/* ---------- Section head (heading + intro text) ---------- */
 
 /* Heading + intro text at the top of a section */
 .section-head {
@@ -171,7 +217,74 @@ h3 {
     color: var(--color-muted);
 }
 
-/* Buttons */
+.section-head h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+}
+
+.section-head>h2 {
+    color: #0F172A;
+
+    /* heading 2 */
+    /* font-family: var(--Font-Family, Inter); */
+    font-size: var(--Font-Size-Font-size-Heading-2, 28px);
+    font-style: normal;
+    font-weight: 700;
+    line-height: var(--Font-Line-Height-Font-Line-Height-H2, 36px); /* 128.571% */
+}
+
+.section-head>p {
+    color: var(--700, #4D4D4D);
+
+    /* Body 2 */
+    font-family: var(--Font-Family, Inter);
+    font-size: var(--Font-Size-Font-size-Body-2, 16px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: var(--Font-Line-Height-Font-Line-Height-B2, 22px); /* 137.5% */
+}
+
+.section-head {
+    margin-top: 60px;
+    margin-bottom: 40px;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+/* max-width 900px */
+@media (max-width: 900px) {
+
+    .section-head {
+        margin-bottom: var(--space-6);
+    }
+
+}
+
+/* Desktop (min-width 769px) */
+@media (min-width: 769px) {
+
+    .section-head {
+        margin-top: 0;
+    }
+
+}
+
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
+
+    .section-head {
+        max-width: none;
+        margin: 0 0 24px;
+        padding: 0;
+    }
+
+}
+
+
+/* ---------- Buttons ---------- */
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -198,8 +311,11 @@ h3 {
     width: 100%;
 }
 
+
+/* ---------- Image placeholders ---------- */
+
 /* Image placeholders.
-   Leave the <figure> empty for a blank box, or put an <img> inside it. */
+Leave the <figure> empty for a blank box, or put an <img> inside it. */
 .media {
     width: 100%;
     background: var(--color-bg-soft);
@@ -228,9 +344,10 @@ h3 {
 }
 
 
-/* ---------- 5. Sections ---------- */
+/* ==========================================================
+   5. HEADER
+   ========================================================== */
 
-/* ----- Header ----- */
 .site-header {
     position: sticky;
     top: 0;
@@ -281,7 +398,56 @@ h3 {
     width: fit-content;
 }
 
-/* ----- Hero ----- */
+/* max-width 600px */
+@media (max-width: 600px) {
+
+    .header-inner {
+        flex-wrap: wrap;
+        gap: var(--space-3);
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        row-gap: var(--space-2);
+    }
+
+    .main-nav a {
+        white-space: normal;
+    }
+
+    .logo img {
+        height: 2rem;
+    }
+
+    .main-nav ul {
+        gap: var(--space-4);
+    }
+
+    .main-nav a {
+        font-size: var(--fs-sm);
+    }
+
+}
+
+/* Desktop (min-width 769px) */
+@media (min-width: 769px) {
+
+    .header-inner {
+        padding-block: 18px;
+    }
+
+    .logo img {
+        height: 48px;
+    }
+
+}
+
+
+/* ==========================================================
+   6. HERO
+   ========================================================== */
+
 .hero-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
@@ -301,68 +467,113 @@ h3 {
 }
 
 /* ----- Hero (full-width image banner with a real button on top) -----
-   Image is 2876 x 1132. The button's position and size are percentages of
-   the banner, and its text size uses cqw (1cqw = 1% of the banner width),
-   so it stays locked onto the drawn button at every screen size. */
+Image is 2876 x 1132. The button's position and size are percentages of
+the banner, and its text size uses cqw (1cqw = 1% of the banner width),
+so it stays locked onto the drawn button at every screen size. */
 .hero {
-  background: #0f182b;               /* matches the image edge while it loads */
+    background: #0f182b;               /* matches the image edge while it loads */
 }
 
 .hero-banner {
-  position: relative;
-  container-type: inline-size;       /* enables cqw units for children */
-  width: 100%;
+    position: relative;
+    container-type: inline-size;       /* enables cqw units for children */
+    width: 100%;
 }
 
 .hero-banner picture {
-  display: block;
+    display: block;
 }
 
 .hero-banner__img {
-  display: block;
-  width: 100%;
-  height: auto;
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .hero-btn {
-  position: absolute;
-  left: 39.256%;
-  top: 63.958%;
-  width: 21.488%;
-  height: 7.774%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #c42c28;
-  color: #fff;
-  border-radius: 0.24cqw;
-  font-family: "Montserrat", var(--font-sans);   /* same font as the drawn button */
-  font-size: 0.97cqw;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
+    position: absolute;
+    left: 39.256%;
+    top: 63.958%;
+    width: 21.488%;
+    height: 7.774%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c42c28;
+    color: #fff;
+    border-radius: 0.24cqw;
+    font-family: "Montserrat", var(--font-sans);   /* same font as the drawn button */
+    font-size: 0.97cqw;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
 }
 
 .hero-btn:hover {
-  background: #a82320;
+    background: #a82320;
 }
 
 /* Text that stays available to screen readers but is not shown */
 .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Desktop (min-width 769px) */
+@media (min-width: 769px) {
+
+    /* ----- Hero: image cropped from the bottom to 1440 x 520 -----
+    Button top/height are recalculated for the shorter banner. */
+    .hero-banner__img {
+        aspect-ratio: 1440 / 520;
+        height: auto;
+        object-fit: cover;
+        object-position: top;
+    }
+
+    .hero-btn {
+        top: 69.71%;
+        height: 8.473%;
+    }
+
+}
+
+@media (min-width: 769px) {
+
+    /* Hero: crop to 1440 x 503 and re-place the button */
+    .hero-banner__img { aspect-ratio: 1440 / 503; }
+
+    .hero-btn { top: 72.07%; height: 8.76%; }
+
+}
+
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
+
+    .hero-btn {
+        left: 6.844%;
+        top: 75.641%;
+        width: 86.313%;
+        height: 9.402%;
+        border-radius: 0.98cqw;
+        font-size: 3.9cqw;
+    }
+
 }
 
 
-/* ----- Audience stats ----- */
+/* ==========================================================
+   7. AUDIENCE
+   ========================================================== */
+
 #audience {
     /* padding: 96px 64px;
             background-color: #F4EFE6; */
@@ -375,13 +586,6 @@ h3 {
     background: #F4EFE6;
 }
 
-.section-head h2 {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    align-self: stretch;
-}
-
 #audience-text {
     color: var(--700, #4D4D4D);
     font-family: var(--Font-Family, Inter);
@@ -392,50 +596,50 @@ h3 {
 }
 
 .stats {
-    /* display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-5); */
-    display: flex;
-    padding-top: 16px;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 24px;
-    align-self: stretch;
+      /* display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-5); */
+      display: flex;
+      padding-top: 16px;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+      align-self: stretch;
 }
 
 .stat {
-    /* display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-6);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius); */
-    display: flex;
-    padding: 20px 28px;
+      /* display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    flex: 1 0 0;
-    border-radius: 12px;
-    border: 1px solid var(--Blue-7, #99C5FF);
-    background: #FFF;
-    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.02);
+    gap: var(--space-2);
+    padding: var(--space-6);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius); */
+      display: flex;
+      padding: 20px 28px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1 0 0;
+      border-radius: 12px;
+      border: 1px solid var(--Blue-7, #99C5FF);
+      background: #FFF;
+      box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.02);
 }
 
 .stat-number {
-    /* font-size: var(--fs-stat);
-  line-height: 1;
-  color: var(--color-primary); */
-    color: #0F172A;
+      /* font-size: var(--fs-stat);
+    line-height: 1;
+    color: var(--color-primary); */
+      color: #0F172A;
 
-    /* heading 2 */
-    font-family: var(--Font-Family, Inter);
-    font-size: var(--Font-Size-Font-size-Heading-2, 28px);
-    font-style: normal;
-    font-weight: 700;
-    line-height: var(--Font-Line-Height-Font-Line-Height-H2, 36px);
-    /* 128.571% */
+      /* heading 2 */
+      font-family: var(--Font-Family, Inter);
+      font-size: var(--Font-Size-Font-size-Heading-2, 28px);
+      font-style: normal;
+      font-weight: 700;
+      line-height: var(--Font-Line-Height-Font-Line-Height-H2, 36px);
+      /* 128.571% */
 }
 
 .stat-label {
@@ -448,10 +652,89 @@ h3 {
     align-self: stretch;
 }
 
-/* ----- Ad products ----- */
+/* Audience eyebrow: red, 12px, bold, uppercase (same as "Ad products").
+Works if the <p> has class="eyebrow" or id="audience-eyebrow". */
+#audience .eyebrow,
+    #audience-eyebrow {
+        color: var(--Primary, #C42C28);
+        font-family: "Plus Jakarta Sans", var(--font-sans);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+}
+
+/* Desktop (min-width 769px) */
+@media (min-width: 769px) {
+
+    #audience {
+        padding: 72px 64px;
+    }
+
+    #audience .section-head {
+        margin-bottom: 24px;
+    }
+
+    #audience .stats {
+        width: 1130px;
+        max-width: 100%;
+        margin-inline: auto;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+}
+
+@media (min-width: 769px) {
+
+    /* Audience: text and cards share one 1104px column (x = 168 at 1440);
+    the three cards are equal height */
+    #audience .section-head,
+        #audience .stats {
+            width: 100%;
+            max-width: 1104px;
+            margin-inline: auto;
+    }
+
+    #audience .stats   { align-items: stretch; }
+
+    #audience-text     { max-width: 48rem; }
+
+}
+
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
+
+    #audience {
+        padding: 48px 0;                /* 20px side inset comes from .container */
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 16px;
+        padding-top: 8px;
+    }
+
+    .stat {
+        flex: none;
+        width: 100%;
+        padding: 20px 24px;
+    }
+
+}
+
+
+/* ==========================================================
+   8. AD PRODUCTS
+   ========================================================== */
+
 #ad-products{
     display: flex;
-    padding: 60px 64px;
+    padding: 3.75rem 4rem;
     flex-direction: column;
     align-items: center;
     gap: 40px;
@@ -469,35 +752,6 @@ h3 {
     text-transform: uppercase;
 }
 
-.section-head>h2 {
-    color: #0F172A;
-    
-    /* heading 2 */
-    /* font-family: var(--Font-Family, Inter); */
-    font-size: var(--Font-Size-Font-size-Heading-2, 28px);
-    font-style: normal;
-    font-weight: 700;
-    line-height: var(--Font-Line-Height-Font-Line-Height-H2, 36px); /* 128.571% */
-}
-
-.section-head>p {
-    color: var(--700, #4D4D4D);
-    
-    /* Body 2 */
-    font-family: var(--Font-Family, Inter);
-    font-size: var(--Font-Size-Font-size-Body-2, 16px);
-    font-style: normal;
-    font-weight: 400;
-    line-height: var(--Font-Line-Height-Font-Line-Height-B2, 22px); /* 137.5% */
-}
-
-.section-head {
-    margin-top: 60px;
-    margin-bottom: 40px;
-    padding-left: 24px;
-    padding-right: 24px;
-}
-
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -513,7 +767,7 @@ h3 {
     border: 1px solid var(--color-border);
     border-radius: var(--radius); */
 
-    display: flex;  
+    display: flex;
     width: 380px;
     height: 539px;
     flex-direction: column;
@@ -525,7 +779,6 @@ h3 {
 /* .product-card .media {
     margin-bottom: var(--space-2);
 } */
-
 .product-num {
     font-size: var(--fs-sm);
     font-weight: 700;
@@ -575,8 +828,125 @@ h3 {
     align-items: inherit;
 }
 
-/* ----- How it works ----- */
-/* ----- How it works ----- */
+/* Desktop (min-width 769px) */
+@media (min-width: 769px) {
+
+    /* ----- Ad products -----
+    3 cards of 380px, 40px apart, starting 20px left of the container edge.
+    Content is centred in each card; the image runs full card width. */
+    #ad-products .section-head {
+        padding-left: 48px;
+    }
+
+    #ad-products .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 40px;
+        row-gap: 20px;
+        width: calc(100% + 20px);
+        margin-left: -20px;
+    }
+
+    .product-card {
+        width: 100%;
+        max-width: 380px;
+        gap: 28px;                     /* space between number, title, text */
+    }
+
+    /* order inside every card: number, title, text, image */
+    .product-num { order: 1; }
+
+    .product-card h3 { order: 2; }
+
+    .product-card p { order: 3; }
+
+    .product-card .media--card {
+        order: 4;
+        width: calc(100% + 64px);
+        margin-inline: -32px;
+        margin-top: 27px;              /* extra air above the image */
+        aspect-ratio: auto;            /* natural image height */
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+}
+
+@media (min-width: 769px) {
+
+    /* Ad products: show each screenshot whole (no cropping) */
+    .product-card .media--card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+}
+
+/* Laptop (769px - 1200px) */
+@media (min-width: 769px) and (max-width: 1200px) {
+
+    /* ad products: 2 columns instead of 3 */
+    #ad-products .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        margin-left: 0;
+        justify-items: center;
+    }
+
+}
+
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
+
+    #ad-products {
+        padding: 48px 0;
+        gap: 0;
+    }
+
+    .product-grid {
+        grid-template-columns: minmax(0, 1fr);   /* stops wide images stretching the column */
+        gap: 40px;
+    }
+
+    .product-card {
+        width: 100%;
+        height: auto;
+        padding: 0;
+        gap: 12px;
+        justify-content: flex-start;
+    }
+
+    .product-num {
+        order: 1;
+        font-size: 36px;
+        line-height: 1;
+    }
+
+    .product-card h3 {
+        order: 2;
+        font-size: 20px;
+        line-height: 28px;
+    }
+
+    .product-card p {
+        order: 3;
+    }
+
+    .media--card {
+        order: 4;
+        width: 100%;
+        margin: 8px 0 0;
+    }
+
+}
+
+
+/* ==========================================================
+   9. HOW IT WORKS
+   ========================================================== */
+
 .how {
     --how-ink: #0f182b;
     --how-red: #c42c28;
@@ -604,6 +974,7 @@ h3 {
     font-style: normal;
     font-weight: 700;
     line-height: 16px;
+    margin-bottom: 0.75rem;
     /* 133.333% */
     letter-spacing: 1.2px;
     text-transform: uppercase;
@@ -622,7 +993,7 @@ h3 {
 
 .how-sub {
     color: #475569;
-    font-family: "Plus Jakarta Sans", var(--font-sans);
+    font-family: "Inter", var(--font-sans);
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -710,7 +1081,86 @@ h3 {
     color: var(--color-muted);
 }
 
-/* ----- Get started / form ----- */
+/* Desktop (min-width 769px) */
+@media (min-width: 769px) {
+
+    /* How it works: content starts at x = 168 (1440), 711px image, 260px steps column, 55px gap */
+    .how-inner { max-width: 72rem; }
+
+    .how-body {
+        grid-template-columns: minmax(0, 711px) minmax(0, 260px);
+        column-gap: 55px;
+        justify-content: start;
+    }
+
+    .how-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 711 / 703;
+    }
+
+    .how-steps {
+        padding-right: 0;
+        max-width: 260px;
+    }
+
+    .how-step {
+        border-top-width: 4px;          /* was 3px */
+        padding: 20px 0;                /* air above the text AND below it, before the next bar */
+    }
+
+    .how-step__label { width: auto; }
+
+    .how-sub         { margin-top: 12px; }
+
+}
+
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
+
+    .how {
+        padding: 48px 20px;
+    }
+
+    .how-eyebrow {
+        padding-bottom: 4rem;
+    }
+
+    .how-inner {
+        padding-inline: 0;
+    }
+
+    .how-head {
+        margin-bottom: 24px;
+    }
+
+    .how-body {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+    }
+
+    .how-image {
+        width: 100%;
+        height: auto;
+    }
+
+    .how-steps {
+        grid-template-rows: none;
+        gap: 24px;
+        padding-right: 0;
+    }
+
+    .how-step__label {
+        width: auto;
+    }
+
+}
+
+
+/* ==========================================================
+   10. GET STARTED / FORM
+   ========================================================== */
+
 #get-started {
     display: flex;
     padding: 112px 88px;
@@ -735,17 +1185,6 @@ h3 {
     max-width: 34rem;
     font-size: var(--fs-lead);
     color: var(--color-muted);
-}
-
-.eyebrow {
-    color: var(--Primary, #C42C28);
-    font-family: "Plus Jakarta Sans", var(--font-sans);
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 16px; /* 133.333% */
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
 }
 
 #get-started-h2 {
@@ -775,12 +1214,23 @@ h3 {
     flex-direction: column;
     gap: var(--space-3);
     margin-block: var(--space-6);
+    font-family: var(--Font-Family, Inter);
+    font-size: var(--Font-Size-Font-size-Sub-Heading-3, 0.875rem);
+
+    color: #1E293B;
 }
 
 .checklist li {
     display: flex;
     gap: var(--space-3);
     align-items: flex-start;
+
+    /* Sub heading 3 */
+    font-family: var(--Font-Family, Inter);
+    font-size: var(--Font-Size-Font-size-Sub-Heading-3, 0.875rem);
+    font-style: normal;
+    font-weight: 600;
+    line-height: var(--Font-Line-Height-Font-Line-Height-SH3, 1.25rem); /* 142.857% */
 }
 
 .checklist li::before {
@@ -854,19 +1304,19 @@ h3 {
 }
 
 .field input,
-.field select {
-    width: 100%;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg);
+    .field select {
+        width: 100%;
+        padding: 0.7rem 0.85rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background: var(--color-bg);
 
-    color: #0F172A;
-    font-family: "Plus Jakarta Sans", var(--font-sans);
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 400;
-    /* line-height: 20px;  */
+        color: #0F172A;
+        font-family: "Plus Jakarta Sans", var(--font-sans);
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        /* line-height: 20px;  */
 }
 
 #name, #email, #company, #role {
@@ -878,8 +1328,8 @@ h3 {
 }
 
 .field input:focus,
-.field select:focus {
-    border-color: var(--color-primary);
+    .field select:focus {
+        border-color: var(--color-primary);
 }
 
 #request-button {
@@ -911,182 +1361,18 @@ h3 {
     line-height: 16.5px; /* 150% */
 }
 
-/* ----- Footer ----- */
-.site-footer {
-    padding-block: var(--space-7);
-    background: var(--color-bg-dark);
-    color: var(--color-on-dark);
-}
-
-.footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-6);
-}
-
-.footer-legal {
-    max-width: 28rem;
-    color: var(--color-on-dark-muted);
-    font-size: var(--fs-sm);
-}
-
-.footer-contact h2 {
-    margin-bottom: var(--space-2);
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
-
-.footer-contact p {
-    color: var(--color-on-dark-muted);
-    font-size: var(--fs-sm);
-}
-
-
-/* ---------- 6. Responsive tweaks ----------
-   Most blocks above already reflow with auto-fit grids.
-   These are starting points; extend per breakpoint when
-   optimising for mobile.
-   ------------------------------------------ */
-
-@media (max-width: 900px) {
-    .section-head {
-        margin-bottom: var(--space-6);
-    }
-}
-
+/* max-width 600px */
 @media (max-width: 600px) {
-    .header-inner {
-        flex-wrap: wrap;
-        gap: var(--space-3);
-    }
-
-    .main-nav ul {
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        row-gap: var(--space-2);
-    }
-
-    .main-nav a {
-        white-space: normal;
-    }
-
-    .logo img {
-        height: 2rem;
-    }
-
-    .main-nav ul {
-        gap: var(--space-4);
-    }
-
-    .main-nav a {
-        font-size: var(--fs-sm);
-    }
 
     .form-card {
         padding: var(--space-5);
     }
 
-    .footer-inner {
-        flex-direction: column;
-    }
 }
 
-
-/* ==========================================================
-   6b. DESKTOP REFINEMENTS  (769px and up)
-   Brings the built page in line with the design.
-   Mobile is not affected by anything in this block.
-   ========================================================== */
+/* Desktop (min-width 769px) */
 @media (min-width: 769px) {
 
-    /* ----- Header: taller, larger logo ----- */
-    .header-inner {
-        padding-block: 18px;
-    }
-
-    .logo img {
-        height: 48px;
-    }
-
-    /* ----- Hero: image cropped from the bottom to 1440 x 520 -----
-       Button top/height are recalculated for the shorter banner. */
-    .hero-banner__img {
-        aspect-ratio: 1440 / 520;
-        height: auto;
-        object-fit: cover;
-        object-position: top;
-    }
-
-    .hero-btn {
-        top: 69.71%;
-        height: 8.473%;
-    }
-
-    /* ----- Section headings: remove the extra 60px above ----- */
-    .section-head {
-        margin-top: 0;
-    }
-
-    /* ----- Audience ----- */
-    #audience {
-        padding: 72px 64px;
-    }
-
-    #audience .section-head {
-        margin-bottom: 24px;
-    }
-
-    #audience .stats {
-        width: 1130px;
-        max-width: 100%;
-        margin-inline: auto;
-    }
-
-    .stat-label {
-        font-size: 14px;
-        line-height: 20px;
-    }
-
-    /* ----- Ad products -----
-       3 cards of 380px, 40px apart, starting 20px left of the container edge.
-       Content is centred in each card; the image runs full card width. */
-    #ad-products .section-head {
-        padding-left: 48px;
-    }
-
-    #ad-products .product-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: 40px;
-        row-gap: 20px;
-        width: calc(100% + 20px);
-        margin-left: -20px;
-    }
-
-    .product-card {
-        width: 100%;
-        max-width: 380px;
-        gap: 28px;                     /* space between number, title, text */
-    }
-
-    /* order inside every card: number, title, text, image */
-    .product-num { order: 1; }
-    .product-card h3 { order: 2; }
-    .product-card p { order: 3; }
-
-    .product-card .media--card {
-        order: 4;
-        width: calc(100% + 64px);
-        margin-inline: -32px;
-        margin-top: 27px;              /* extra air above the image */
-        aspect-ratio: auto;            /* natural image height */
-        border: 0;
-        border-radius: 0;
-        background: transparent;
-    }
-
-    /* ----- Get started: full-width grid, text left, 716px card right ----- */
     #get-started {
         padding: 112px 88px 112px 48px;
     }
@@ -1147,159 +1433,34 @@ h3 {
         box-shadow: 0 24px 48px -12px rgba(15, 24, 43, 0.12);
     }
 
-    /* ----- Footer: navy, full width, legal left / contact right ----- */
-    .site-footer {
-        padding-block: 2.25rem;
-        background: #1A296A;
-        color: #fff;
-    }
-
-    .site-footer .container {
-        width: 100%;
-        max-width: none;
-        padding-inline: 48px 88px;
-    }
-
-    .footer-contact {
-        text-align: right;
-    }
-
-    .footer-legal,
-    .footer-contact p {
-        color: rgba(255, 255, 255, 0.85);
-    }
 }
 
+/* Laptop (769px - 1200px) */
+@media (min-width: 769px) and (max-width: 1200px) {
 
-/* ==========================================================
-   7. MOBILE  (max-width: 768px)
-   Everything in this block only applies on small screens,
-   so the desktop layout above is not affected.
-   Paste it at the very end of the file.
-   ========================================================== */
+    #get-started { padding: 80px 48px; }
+
+    .get-started-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 40px;
+    }
+
+    .form-card { width: 100%; max-width: 716px; }
+
+}
+
+/* Wide (1201px and up) */
+@media (min-width: 1201px) {
+
+    .get-started-grid {
+        grid-template-columns: minmax(320px, 1fr) minmax(0, 716px);
+    }
+
+}
+
+/* Mobile (max-width 768px) */
 @media (max-width: 768px) {
 
-    :root {
-        --gutter: 20px;                 /* side inset used by .container */
-    }
-
-    /* ----- Shared section heading ----- */
-    .section-head {
-        max-width: none;
-        margin: 0 0 24px;
-        padding: 0;
-    }
-
-    .section-head>h2,
-    .how-title,
-    #get-started-h2 {
-        font-size: 26px;
-        line-height: 32px;
-        letter-spacing: -0.5px;
-    }
-
-    /* ----- Hero: portrait image (716 x 936) with the real button on top ----- */
-    .hero-btn {
-        left: 6.844%;
-        top: 75.641%;
-        width: 86.313%;
-        height: 9.402%;
-        border-radius: 0.98cqw;
-        font-size: 3.9cqw;
-    }
-
-    /* ----- Audience: stats stack ----- */
-    #audience {
-        padding: 48px 0;                /* 20px side inset comes from .container */
-    }
-
-    .stats {
-        flex-direction: column;
-        gap: 16px;
-        padding-top: 8px;
-    }
-
-    .stat {
-        flex: none;
-        width: 100%;
-        padding: 20px 24px;
-    }
-
-    /* ----- Ad products: one column, order = number, title, text, image ----- */
-    #ad-products {
-        padding: 48px 0;
-        gap: 0;
-    }
-
-    .product-grid {
-        grid-template-columns: minmax(0, 1fr);   /* stops wide images stretching the column */
-        gap: 40px;
-    }
-
-    .product-card {
-        width: 100%;
-        height: auto;
-        padding: 0;
-        gap: 12px;
-        justify-content: flex-start;
-    }
-
-    .product-num {
-        order: 1;
-        font-size: 36px;
-        line-height: 1;
-    }
-
-    .product-card h3 {
-        order: 2;
-        font-size: 20px;
-        line-height: 28px;
-    }
-
-    .product-card p {
-        order: 3;
-    }
-
-    .media--card {
-        order: 4;
-        width: 100%;
-        margin: 8px 0 0;
-    }
-
-    /* ----- How it works: image on top, steps underneath ----- */
-    .how {
-        padding: 48px 20px;
-    }
-
-    .how-inner {
-        padding-inline: 0;
-    }
-
-    .how-head {
-        margin-bottom: 24px;
-    }
-
-    .how-body {
-        grid-template-columns: 1fr;
-        row-gap: 24px;
-    }
-
-    .how-image {
-        width: 100%;
-        height: auto;
-    }
-
-    .how-steps {
-        grid-template-rows: none;
-        gap: 24px;
-        padding-right: 0;
-    }
-
-    .how-step__label {
-        width: auto;
-    }
-
-    /* ----- Get started: text, then form, single column ----- */
     #get-started {
         flex-direction: column;
         padding: 56px 0;
@@ -1340,7 +1501,82 @@ h3 {
         gap: 16px;
     }
 
-    /* ----- Footer: light, legal text left, contact right ----- */
+}
+
+
+/* ==========================================================
+   11. SITE FOOTER (.site-footer)
+   ========================================================== */
+
+.site-footer {
+    padding-block: var(--space-7);
+    background: var(--color-bg-dark);
+    color: var(--color-on-dark);
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-6);
+}
+
+.footer-legal {
+    max-width: 28rem;
+    color: var(--color-on-dark-muted);
+    font-size: var(--fs-sm);
+}
+
+.footer-contact h2 {
+    margin-bottom: var(--space-2);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.footer-contact p {
+    color: var(--color-on-dark-muted);
+    font-size: var(--fs-sm);
+}
+
+/* max-width 600px */
+@media (max-width: 600px) {
+
+    .footer-inner {
+        flex-direction: column;
+    }
+
+}
+
+/* Desktop (min-width 769px) */
+@media (min-width: 769px) {
+
+    .site-footer {
+        padding-block: 2.25rem;
+        background: #1A296A;
+        color: #fff;
+    }
+
+    .site-footer .container {
+        width: 100%;
+        max-width: none;
+        padding-inline: 48px 88px;
+    }
+
+    .footer-contact {
+        text-align: right;
+    }
+
+    .footer-legal,
+        .footer-contact p {
+            color: rgba(255, 255, 255, 0.85);
+    }
+
+}
+
+/* Mobile (max-width 768px) */
+@media (max-width: 768px) {
+
     .site-footer {
         padding-block: 32px;
         background: #fff;
@@ -1377,108 +1613,14 @@ h3 {
         font-size: 12px;
         line-height: 18px;
     }
-}
 
-/* =========================================================
-   CHANGES vs Figma  -  append at the END of style.css
-   (all rules are desktop-only, so the mobile layout is untouched)
-   ========================================================= */
-
-/* 1. Audience eyebrow: red, 12px, bold, uppercase (same as "Ad products").
-      Works if the <p> has class="eyebrow" or id="audience-eyebrow". */
-#audience .eyebrow,
-#audience-eyebrow {
-    color: var(--Primary, #C42C28);
-    font-family: "Plus Jakarta Sans", var(--font-sans);
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 16px;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-}
-
-@media (min-width: 769px) {
-
-    /* 2. Hero: crop to 1440 x 503 and re-place the button */
-    .hero-banner__img { aspect-ratio: 1440 / 503; }
-    .hero-btn { top: 72.07%; height: 8.76%; }
-
-    /* 3. Audience: text and cards share one 1104px column (x = 168 at 1440);
-          the three cards are equal height */
-    #audience .section-head,
-    #audience .stats {
-        width: 100%;
-        max-width: 1104px;
-        margin-inline: auto;
-    }
-    #audience .stats   { align-items: stretch; }
-    #audience-text     { max-width: 48rem; }
-
-    /* 4. Ad products: show each screenshot whole (no cropping) */
-    .product-card .media--card img {
-        display: block;
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-    }
-
-    /* 5. How it works: content starts at x = 168 (1440), 711px image, 260px steps column, 55px gap */
-    .how-inner { max-width: 72rem; }
-    .how-body {
-        grid-template-columns: minmax(0, 711px) minmax(0, 260px);
-        column-gap: 55px;
-        justify-content: start;
-    }
-    .how-image {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 711 / 703;
-    }
-    .how-steps {
-        padding-right: 0;
-        max-width: 260px;
-    }
-    .how-step {
-        border-top-width: 4px;          /* was 3px */
-        padding: 20px 0;                /* air above the text AND below it, before the next bar */
-    }
-    .how-step__label { width: auto; }
-    .how-sub         { margin-top: 12px; }   /* gap under "From brief to monthly review." */
-}
-
-/* 6. Laptop widths (770 - 1200px): stop Get started collapsing */
-@media (min-width: 769px) and (max-width: 1200px) {
-    #get-started { padding: 80px 48px; }
-    .get-started-grid {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 40px;
-    }
-    .form-card { width: 100%; max-width: 716px; }
-
-    /* ad products: 2 columns instead of 3 */
-    #ad-products .product-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-        margin-left: 0;
-        justify-items: center;
-    }
-}
-
-/* 7. 1201px and up: keep the text column from being squeezed by the card */
-@media (min-width: 1201px) {
-    .get-started-grid {
-        grid-template-columns: minmax(320px, 1fr) minmax(0, 716px);
-    }
 }
 
 
-
-/* Footer */
-/* =========================================================
-   TyreMarket footer  (desktop first, mobile at <= 768px)
-   Classes are all prefixed .tm-  so they don't clash with the
-   older .site-footer rules in style.css
-   ========================================================= */
+/* ==========================================================
+   12. PAGE FOOTER (.tm-footer)
+   All classes are prefixed .tm-, so they don't clash with .site-footer
+   ========================================================== */
 
 .tm-footer {
     --tm-bg: #2e363f;
@@ -1494,36 +1636,42 @@ h3 {
     width: 100%;
     /* no fixed height: the footer grows with its content */
 }
+
 .tm-footer *, .tm-footer *::before, .tm-footer *::after { box-sizing: border-box; }
+
 .tm-footer :where(ul) { list-style: none; margin: 0; padding: 0; }
+
 .tm-footer :where(a)  { color: inherit; text-decoration: none; }
+
 .tm-footer a:hover { color: #fff; }
+
 .tm-footer :where(h4, p) { margin: 0; }
+
 .tm-footer :where(img) { display: block; max-width: 100%; }
 
-/* ---------- Social row ---------- */
 .tm-footer__social {
     padding: 5px 15px 0px;
     margin: 0px 125px;
     border-bottom: 1px solid var(--tm-line);
     height: 60px;
 }
+
 .tm-social {
     display: flex;
     justify-content: center;
     gap: 11px;
 }
+
 .tm-social a,
-.tm-social img { 
-    display: block; 
-    width: 35px; 
-    height: 35px; 
-    border-radius: 50%; 
-    margin-top: 10px ;
-    margin-bottom: 10px;
+    .tm-social img {
+        display: block;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        margin-top: 10px ;
+        margin-bottom: 10px;
 }
 
-/* ---------- Main block ---------- */
 .tm-footer__inner {
     width: 100%;
     max-width: 1428px;              /* 1380px of content + 24px side padding */
@@ -1536,25 +1684,35 @@ h3 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr)) 280px;
     align-items: start;
+    margin: 0 70px 0;
 }
 
 .tm-col h4 {
     color: var(--tm-heading);
-    font-size: 18px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 26px;
 }
 
 .tm-col ul { margin-top: 4px; }
+
 .tm-col li a {
     display: block;
     padding: 5px 0 5px 9px;         /* small indent under each heading */
-    font-size: 15px;
+    font-size: 12px;
     line-height: 24px;
 }
-.tm-col--mantra ul { margin-top: 3px; }
-.tm-col--mantra li a { padding-block: 3.75px; }   /* tighter list, as in the design */
 
+.tm-col img {
+    height: 195px;
+    width: max-content;
+}
+
+.tm-col--mantra ul { margin-top: 3px; }
+
+.tm-col--mantra li a { padding-block: 3.75px; }
+
+/* tighter list, as in the design */
 .tm-col__email {
     display: block;
     margin-top: 6px;
@@ -1564,13 +1722,13 @@ h3 {
 
 .tm-award { width: 280px; height: 223px; background: transparent; }
 
-/* ---------- Pay securely ---------- */
 .tm-pay {
     width: max-content;
     max-width: 100%;
-    margin: 64px auto 0;            /* centred; label lines up with first logo */
-    padding-left: 0;
+    margin: 15px auto 0;            /* centred; label lines up with first logo */
+    padding: 20px 0px 50px 0px;
 }
+
 .tm-pay__label {
     color: var(--tm-muted);
     font-size: 15px;
@@ -1578,44 +1736,46 @@ h3 {
     line-height: 22px;
     margin-bottom: 14px;
 }
+
 .tm-pay__logos {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 16px 15px;
 }
-.tm-pay__img { height: 47px; width: auto; }
-.tm-pay__img--payu    { width: 80px; }
+
+.tm-pay__img { height: 35px; width: 67.84px; }
+
+/* .tm-pay__img--payu    { width: 80px; }
 .tm-pay__img--visa    { width: 75px; }
 .tm-pay__img--amex    { width: 76px; }
 .tm-pay__img--mc      { width: 74px; }
 .tm-pay__img--maestro { width: 76px; }
 .tm-pay__img--netbank { width: 120px; }
-.tm-pay__img--godaddy { width: 162px; }
-
-/* ---------- Copyright ---------- */
+.tm-pay__img--godaddy { width: 162px; } */
 .tm-footer__copy {
-    margin-top: 111px;
+    margin-top: 44px;
     padding: 0 20px 24px;
     color: #fff;
     font-size: 14px;
     line-height: 20px;
     text-align: center;
-    background-color: #0F172A;
+    --tm-bg: #2e363f;
+    /* background-color: #0F172A; */
 }
 
-/* =========================================================
-   MOBILE  (<= 768px)  - one column, content block 272px wide
-   ========================================================= */
+/* Mobile (max-width 768px) - one column, content block 272px wide */
 @media (max-width: 768px) {
 
     .tm-footer__social { padding: 12px 16px 10px; }
+
     .tm-social { gap: 9px; }
 
     .tm-footer__inner {
         max-width: none;
         padding: 25px 0 0;
     }
+
     .tm-footer__cols {
         max-width: 272px;           /* same width as the award badge */
         margin-inline: auto;
@@ -1628,23 +1788,32 @@ h3 {
     }
 
     .tm-col h4 { font-size: 15px; font-weight: 600; line-height: 22px; }
+
     .tm-col ul { margin-top: 4px; }
+
     .tm-col li a { padding: 4px 0 4px 8px; font-size: 12px; line-height: 20px; }
 
     /* "Support" is centred; every other group is left aligned */
     .tm-col--support { text-align: center; margin-bottom: 15px; }
+
     .tm-col__email   { margin-top: 3px; font-size: 12px; text-align: left; }
 
     .tm-col--mantra ul { margin-top: 4px; }
-    .tm-col--mantra li a { padding-block: 4px; }                 /* 28px row pitch */
 
+    .tm-col--mantra li a { padding-block: 4px; }
+
+    /* 28px row pitch */
     .tm-col--service { margin-top: 7px; }
-    .tm-col--service ul,
-    .tm-col--dealer ul { margin-top: 8px; }
-    .tm-col--service li a,
-    .tm-col--dealer li a { padding-block: 6.5px; }               /* 33px row pitch */
 
+    .tm-col--service ul,
+        .tm-col--dealer ul { margin-top: 8px; }
+
+    .tm-col--service li a,
+        .tm-col--dealer li a { padding-block: 6.5px; }
+
+    /* 33px row pitch */
     .tm-col--award { margin-top: 7px; }
+
     .tm-award { width: 272px; height: auto; aspect-ratio: 280 / 223; }
 
     /* Payments: label left, 6 logos on one row, GoDaddy badge below, centred */
@@ -1654,17 +1823,49 @@ h3 {
         margin: 39px 0 0;
         padding-inline: 15px;
     }
+
     .tm-pay__label { font-size: 12px; margin-bottom: 15px; }
+
     .tm-pay__logos { gap: 7px; justify-content: flex-start; }
+
     .tm-pay__img   { height: 30px; }
+
     .tm-pay__img--payu    { width: 51px; }
+
     .tm-pay__img--visa    { width: 48px; }
+
     .tm-pay__img--amex    { width: 49px; }
+
     .tm-pay__img--mc      { width: 47px; }
+
     .tm-pay__img--maestro { width: 49px; }
+
     .tm-pay__img--netbank { width: 77px; }
+
     .tm-pay__verified     { flex-basis: 100%; display: flex; justify-content: center; margin-top: 59px; }
+
     .tm-pay__img--godaddy { width: 138px; height: 44px; }
 
     .tm-footer__copy { margin-top: 55px; padding: 0 16px 20px; font-size: 12px; }
+
+}
+
+
+/* ==========================================================
+   13. RULES SHARED BY SEVERAL SECTIONS
+   Kept as ONE rule (not split) and placed after the sections it styles,
+   so it still wins over .how-title and #get-started-h2 above.
+   ========================================================== */
+
+/* Mobile (max-width 768px) - heading size for .section-head h2, .how-title, #get-started-h2 */
+@media (max-width: 768px) {
+
+    .section-head>h2,
+        .how-title,
+        #get-started-h2 {
+            font-size: 26px;
+            line-height: 32px;
+            letter-spacing: -0.5px;
+    }
+
 }
