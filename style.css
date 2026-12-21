@@ -1869,3 +1869,250 @@ Works if the <p> has class="eyebrow" or id="audience-eyebrow". */
     }
 
 }
+
+
+/* ==========================================================
+   14. ANIMATIONS & HOVER EFFECTS
+   ========================================================== */
+
+:root {
+    --tm-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    /* --tm-red: #c42c28; */
+    --tm-aqua: #1fa992;
+    --tm-red-aqua: #1fa99282;
+    /* --tm-red-dark: #a9231f; */
+}
+
+/* Anchor links (e.g. the hero button) stop below the sticky header */
+#audience, #ad-products, #how-it-works, #get-started {
+    scroll-margin-top: 90px;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+
+    html { scroll-behavior: smooth; }
+
+
+    /* ---------- Header: shadow appears after scrolling ---------- */
+
+    .site-header {
+        transition: box-shadow 0.3s ease;
+    }
+
+    .site-header.is-scrolled {
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+
+    /* ---------- Hero: fade in on load, button arrives a moment later ---------- */
+
+    @keyframes tm-fade-in {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+    }
+
+    @keyframes tm-rise-in {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-banner__img {
+        animation: tm-fade-in 0.7s ease both;
+    }
+
+    .hero-btn {
+        animation: tm-rise-in 0.6s var(--tm-ease) 0.35s both;
+        transition: filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+
+    /* ---------- Scroll reveal (classes are added by animations.js) ---------- */
+
+    html .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.6s ease, transform 0.6s var(--tm-ease);
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    html .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Green-tick style pop for the Get started checklist */
+    @keyframes tm-pop {
+        0%   { transform: scale(0); }
+        70%  { transform: scale(1.25); }
+        100% { transform: scale(1); }
+    }
+
+    .checklist li.reveal.is-visible::before {
+        animation: tm-pop 0.45s var(--tm-ease) both;
+        animation-delay: calc(var(--reveal-delay, 0ms) + 150ms);
+    }
+
+
+    /* ---------- Hover: only on devices with a real pointer ---------- */
+
+    @media (hover: hover) and (pointer: fine) {
+
+        /* Header: underline grows from the left; cart icon pops */
+        .main-nav a:not(#cart) {
+            background-image: linear-gradient(currentColor, currentColor);
+            background-repeat: no-repeat;
+            background-position: 0 100%;
+            background-size: 0 1.5px;
+            transition: background-size 0.3s var(--tm-ease), color 0.2s ease;
+        }
+
+        .main-nav a:not(#cart):hover {
+            background-size: 100% 1.5px;
+        }
+
+        #cart img {
+            transition: transform 0.25s var(--tm-ease);
+        }
+
+        #cart:hover img {
+            transform: scale(1.12) rotate(-4deg);
+        }
+
+
+        /* Hero button: brighter + soft red glow (size never changes) */
+        .hero-btn:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 0.7cqw 1.8cqw rgba(196, 44, 40, 0.38);
+        }
+
+        .hero-btn:active {
+            filter: brightness(0.96);
+            box-shadow: none;
+        }
+
+
+        /* Audience stats: lift */
+        .stat {
+            transition: transform 0.3s var(--tm-ease), box-shadow 0.3s ease;
+        }
+
+        .stat:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        }
+
+
+        /* Ad products: card lifts, screenshot zooms, number turns red */
+        .product-card {
+            transition: transform 0.3s var(--tm-ease), box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.10);
+        }
+
+        .product-card .media--card {
+            overflow: hidden;
+        }
+
+        .product-card .media--card img {
+            transition: transform 0.5s var(--tm-ease);
+        }
+
+        .product-card:hover .media--card img {
+            transform: scale(1.03);
+        }
+
+        .product-num {
+            transition: color 0.3s ease;
+        }
+
+        .product-card:hover .product-num {
+            color: var(--tm-aqua);
+        }
+
+
+        /* How it works: step nudges right, title turns red */
+        .how-step {
+            transition: transform 0.3s var(--tm-ease);
+        }
+
+        .how-step:hover {
+            transform: translateX(4px);
+        }
+
+        .how-step__title {
+            transition: color 0.25s ease;
+        }
+
+        .how-step:hover .how-step__title {
+            color: var(--tm-red);
+        }
+
+
+        /* Form: soft red focus ring, button lifts */
+        .field input,
+        .field select {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field input:hover,
+        .field select:hover {
+            border-color: #b9bfcb;
+        }
+
+        #request-button {
+            transition: transform 0.2s var(--tm-ease), box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+
+        #request-button:hover {
+            background-color: var(--tm-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(196, 44, 40, 0.30);
+        }
+
+        #request-button:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+
+        /* Page footer: links slide a little, social icons and payment logos lift */
+        .tm-col li a {
+            transition: transform 0.25s var(--tm-ease), color 0.2s ease;
+        }
+
+        .tm-col li a:hover {
+            transform: translateX(4px);
+        }
+
+        .tm-social img,
+        .tm-pay__img {
+            transition: transform 0.25s var(--tm-ease);
+        }
+
+        .tm-social a:hover img {
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .tm-pay__img:hover {
+            transform: translateY(-2px) scale(1.06);
+        }
+
+    }
+
+    /* Keyboard focus ring on form fields works on every device */
+    .field input,
+    .field select {
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+        border-color: var(--tm-red);
+        box-shadow: 0 0 0 3px rgba(196, 44, 40, 0.14);
+    }
+
+}
