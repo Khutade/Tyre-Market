@@ -1327,6 +1327,38 @@ Works if the <p> has class="eyebrow" or id="audience-eyebrow". */
     background: #FFF;
 }
 
+.requirements-field {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* .requirements-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    font-family: "Plus Jakarta Sans", var(--font-sans);
+} */
+
+.requirements-field textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 12px;
+  border: 1px solid #d9e2ec;
+  border-radius: 5px;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.requirements-field textarea:focus {
+  outline: none;
+  border-color: #2196f3;
+}
+
 .field input:focus,
     .field select:focus {
         border-color: var(--color-primary);
@@ -2071,6 +2103,7 @@ Works if the <p> has class="eyebrow" or id="audience-eyebrow". */
             background-color: var(--tm-red-dark);
             transform: translateY(-2px);
             box-shadow: 0 8px 18px rgba(196, 44, 40, 0.30);
+            color:  #C42C28;
         }
 
         #request-button:active {
